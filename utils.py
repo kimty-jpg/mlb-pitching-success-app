@@ -63,8 +63,8 @@ def load_seasons() -> pd.DataFrame:
 def style_fig(fig, height: int = 420):
     """Apply one clean, consistent look to a Plotly figure."""
     fig.update_layout(
-        height=height, template="plotly_white", margin=dict(l=10, r=10, t=50, b=10),
-        font=dict(size=14), legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, title=None),
+        height=height, template="plotly_white", margin=dict(l=10, r=10, t=60, b=10),
+        font=dict(size=14), legend=dict(orientation="h", yanchor="top", y=-0.15, x=0, title=None),
         title_font=dict(size=18),
     )
     return fig
