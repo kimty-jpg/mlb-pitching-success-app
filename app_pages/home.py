@@ -1,4 +1,5 @@
 """Overview page: title, team, problem statement and the headline findings."""
+
 import streamlit as st
 
 from utils import TEAM, TITLE, load_csv, load_summary, page_header
@@ -24,17 +25,31 @@ st.markdown(
 
 st.markdown("### Key findings")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Pitcher-seasons analyzed", f"{summary['n_sample']:,}", f"{summary['n_pitchers']:,} pitchers, 2015–2025",
-          delta_color="off")
-c2.metric("Year-to-year repeatability", f"K% {stability.loc['k_pct', 'r_next_same']:.2f}",
-          f"vs ERA {stability.loc['era', 'r_next_same']:.2f}", delta_color="off")
-c3.metric("Best next-season ERA model", f"{best_era.rmse:.2f} runs error",
-          f"{100 * (1 - best_era.rmse / naive_era.rmse):.0f}% less than 'same as last year'")
-c4.metric("Velocity gainers (+1 mph)", f"{summary['velo_test']['d_era']['gain_mean']:+.2f} ERA",
-          "change the next season", delta_color="inverse")
+c1.metric(
+    "Pitcher-seasons analyzed",
+    f"{summary['n_sample']:,}",
+    f"{summary['n_pitchers']:,} pitchers, 2015–2025",
+    delta_color="off",
+)
+c2.metric(
+    "Year-to-year repeatability",
+    f"K% {stability.loc['k_pct', 'r_next_same']:.2f}",
+    f"vs ERA {stability.loc['era', 'r_next_same']:.2f}",
+    delta_color="off",
+)
+c3.metric(
+    "Best next-season ERA model",
+    f"{best_era.rmse:.2f} runs error",
+    f"{100 * (1 - best_era.rmse / naive_era.rmse):.0f}% less than 'same as last year'",
+)
+c4.metric(
+    "Velocity gainers (+1 mph)",
+    f"{summary['velo_test']['d_era']['gain_mean']:+.2f} ERA",
+    "change the next season",
+    delta_color="inverse",
+)
 
-st.markdown(
-    f"""
+st.markdown(f"""
 1. **The game changed.** Fastballs got faster (the share of pitchers averaging 95+ mph roughly doubled) and
    pitchers threw fewer of them, swapping in sliders and sweepers.
 2. **ERA is a noisy signal.** Strikeout and whiff rates repeat from one season to the next (r ≈ 0.7); ERA barely
@@ -45,8 +60,7 @@ st.markdown(
 4. **Tracking data predicts better than box-score stats.** Models built on Statcast features beat traditional
    stats for every target we tried (ERA, FIP, K%), but next-season ERA is still hard: the best model explains
    about {100 * best_era.r2:.0f}% of the variation.
-"""
-)
+""")
 
 st.info(
     "**How to use this app:** start with *Data, limits & ethics* and *Our approach*, then read the three Results "

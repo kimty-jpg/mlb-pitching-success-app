@@ -1,4 +1,5 @@
 """Approach page: a plain-language summary of the analysis and modeling steps."""
+
 import streamlit as st
 
 from utils import load_summary, page_header
@@ -14,7 +15,8 @@ with c1:
         st.markdown("#### 1 · Clean and prepare")
         st.markdown(
             "Converted innings like `194.2` (194⅔) to decimals, recomputed ERA from earned runs, and added "
-            "**FIP** (a run estimate from strikeouts, walks and home runs only), **WHIP**, **K%**, **BB%** and **K-BB%**. "
+            "**FIP** (a run estimate from strikeouts, walks and home runs only), "
+            "**WHIP**, **K%**, **BB%** and **K-BB%**. "
             "Labeled each pitcher a **starter** or **reliever**. Kept seasons with 100+ batters faced."
         )
     with st.container(border=True):
@@ -41,25 +43,25 @@ with c2:
         )
 
 st.markdown("### Why we evaluated the models this way")
-st.markdown(
-    f"""
+st.markdown(f"""
 - **Time-based split.** Train on seasons {summary['train_years']}, test on {summary['test_years']}
   ({summary['n_train']:,} training pairs, {summary['n_test']:,} test pairs). Testing on *later* seasons mimics a real
   forecast and avoids leaking the future into the past.
 - **Grouped cross-validation by pitcher** for tuning, so the same pitcher never appears in both a training and
   validation fold.
-- **Metrics:** RMSE and MAE (average error in the target's units, lower is better) and R² (share of variation explained).
+- **Metrics:** RMSE and MAE (average error in the target's units, lower is better) and R²
+  (share of variation explained).
 - **Three targets:** next-season **ERA** (what teams care about), **FIP** (less luck), and **K%** (a pure skill).
 - **Permutation importance** on the test set shows which features each model relies on.
 - **Pitcher archetypes:** k-means clustering (k = 4) on velocity, pitch mix, strikeout, walk, zone and hard-hit
   rates groups pitchers into styles. The archetypes are shown in the Pitcher explorer.
-"""
-)
+""")
 
 st.markdown("### Glossary")
 st.markdown(
     "**ERA** earned runs per 9 innings · **FIP** fielding-independent pitching, an ERA-scale estimate from K, BB, HBP "
     "and HR · **xERA** Statcast's expected ERA from contact quality · **WHIP** walks + hits per inning · "
-    "**Whiff rate** misses per swing · **Chase rate** swings at pitches outside the zone · **Barrel** a ball hit at the "
+    "**Whiff rate** misses per swing · **Chase rate** swings at pitches outside the zone · "
+    "**Barrel** a ball hit at the "
     "ideal speed and angle for extra bases · **xwOBA** expected offensive value of contact allowed."
 )

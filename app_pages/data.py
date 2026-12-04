@@ -1,10 +1,13 @@
 """Data page: source, key characteristics, limitations and ethical considerations."""
+
 import plotly.express as px
 import streamlit as st
 
 from utils import NAVY, RED, load_csv, load_seasons, load_summary, page_header, style_fig
 
-page_header("Data, limitations & ethics", "Where the numbers come from, and what they can't tell you")
+page_header(
+    "Data, limitations & ethics", "Where the numbers come from, and what they can't tell you"
+)
 
 summary = load_summary()
 seasons = load_seasons()
@@ -29,9 +32,16 @@ col_a, col_b = st.columns([3, 2])
 with col_a:
     counts = seasons.groupby(["year", "role"]).size().reset_index(name="pitchers")
     counts["role"] = counts["role"].map({"SP": "Starters", "RP": "Relievers"})
-    fig = px.bar(counts, x="year", y="pitchers", color="role", barmode="stack",
-                 color_discrete_map={"Starters": NAVY, "Relievers": RED},
-                 title="Pitcher-seasons in the sample, by year and role", labels={"year": "", "pitchers": "Pitcher-seasons"})
+    fig = px.bar(
+        counts,
+        x="year",
+        y="pitchers",
+        color="role",
+        barmode="stack",
+        color_discrete_map={"Starters": NAVY, "Relievers": RED},
+        title="Pitcher-seasons in the sample, by year and role",
+        labels={"year": "", "pitchers": "Pitcher-seasons"},
+    )
     st.plotly_chart(style_fig(fig, 380), width="stretch")
     st.caption("2020 was a 60-game season, so far fewer pitchers reached 100 batters faced.")
 with col_b:
@@ -46,16 +56,31 @@ with col_b:
     )
 
 with st.expander("Preview the cleaned data"):
-    cols = ["name", "year", "role", "age", "ip", "era", "fip", "k_pct", "bb_pct", "whiff_pct", "fb_velo", "pct_breaking"]
-    st.dataframe(seasons[cols].sort_values(["year", "ip"], ascending=False).head(200).round(2),
-                 width="stretch", hide_index=True)
+    cols = [
+        "name",
+        "year",
+        "role",
+        "age",
+        "ip",
+        "era",
+        "fip",
+        "k_pct",
+        "bb_pct",
+        "whiff_pct",
+        "fb_velo",
+        "pct_breaking",
+    ]
+    st.dataframe(
+        seasons[cols].sort_values(["year", "ip"], ascending=False).head(200).round(2),
+        width="stretch",
+        hide_index=True,
+    )
 
 st.markdown("### Limitations")
 surv = load_csv("survivorship.csv")
 back = surv[surv.returned.str.startswith("Back")].iloc[0]
 gone = surv[surv.returned == "Dropped out"].iloc[0]
-st.markdown(
-    f"""
+st.markdown(f"""
 - **Survivorship bias.** Our next-season models only see pitchers who pitched enough in *both* years. Of the
   eligible pitcher-seasons, **{int(gone.n):,} pitchers dropped out** (injury, demotion, release). They were worse to
   begin with: median ERA **{gone.era:.2f}** vs **{back.era:.2f}** for those who returned, and a lower strikeout rate
@@ -67,12 +92,10 @@ st.markdown(
 - **Season-level data only.** We use season averages, not individual pitches, and no injury, park or team-defense data.
 - **Sample cutoffs.** Pitchers with fewer than {summary['min_bf']} batters faced in a season are excluded
   ({summary['dropped_low_bf']:,} rows), so mop-up relievers and September call-ups are underrepresented.
-"""
-)
+""")
 
 st.markdown("### Ethical considerations")
-st.markdown(
-    """
+st.markdown("""
 - **How the data was collected.** Statcast uses stadium cameras and radar to track every pitch in every MLB
   game. Players are tracked as a condition of employment; they did not individually consent to public release of
   this data, even though it is published openly for fans and researchers.
@@ -84,5 +107,4 @@ st.markdown(
   models explain only part of next-season performance and should not be used to judge an individual pitcher.
   A drop in velocity is **not** evidence of an injury. We report associations with uncertainty, not causes.
 - **Terms of use.** The data is used for education, with credit to MLB Advanced Media / Baseball Savant.
-"""
-)
+""")

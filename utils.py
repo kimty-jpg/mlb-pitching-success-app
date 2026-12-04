@@ -1,4 +1,5 @@
 """Shared helpers for the Streamlit app: data loading, labels and chart styling."""
+
 import json
 from pathlib import Path
 
@@ -20,20 +21,34 @@ TITLE = "What Makes an MLB Pitcher Successful?"
 
 # Friendly names for the columns people can pick in the app
 METRIC_LABELS = {
-    "era": "ERA", "fip": "FIP", "xera": "xERA", "whip": "WHIP", "k_pct": "Strikeout rate (K%)",
-    "bb_pct": "Walk rate (BB%)", "k_bb_pct": "K-BB%", "whiff_pct": "Whiff rate", "chase_pct": "Chase rate",
-    "hard_hit_pct": "Hard-hit rate", "barrel_pct": "Barrel rate", "fb_velo": "Fastball velocity (mph)",
-    "fb_spin": "Fastball spin (rpm)", "pct_fastball": "Fastball usage %", "pct_breaking": "Breaking-ball usage %",
-    "pct_offspeed": "Offspeed usage %", "pct_sweeper": "Sweeper usage %", "share_95plus": "Share of pitchers at 95+ mph (%)",
-    "ip": "Innings pitched", "age": "Age",
+    "era": "ERA",
+    "fip": "FIP",
+    "xera": "xERA",
+    "whip": "WHIP",
+    "k_pct": "Strikeout rate (K%)",
+    "bb_pct": "Walk rate (BB%)",
+    "k_bb_pct": "K-BB%",
+    "whiff_pct": "Whiff rate",
+    "chase_pct": "Chase rate",
+    "hard_hit_pct": "Hard-hit rate",
+    "barrel_pct": "Barrel rate",
+    "fb_velo": "Fastball velocity (mph)",
+    "fb_spin": "Fastball spin (rpm)",
+    "pct_fastball": "Fastball usage %",
+    "pct_breaking": "Breaking-ball usage %",
+    "pct_offspeed": "Offspeed usage %",
+    "pct_sweeper": "Sweeper usage %",
+    "share_95plus": "Share of pitchers at 95+ mph (%)",
+    "ip": "Innings pitched",
+    "age": "Age",
 }
 
 # k-means cluster ids -> archetype names, named after inspecting the centroids
 ARCHETYPES = {
-    0: "Fastball-first",          # ~75% fastballs, average velocity
+    0: "Fastball-first",  # ~75% fastballs, average velocity
     1: "Power breaking-ball arm",  # 94.6 mph, 42% breaking balls, 27% K rate
-    2: "Contact-prone mixer",      # most hard contact allowed, highest ERA
-    3: "Changeup specialist",      # 26% offspeed pitches
+    2: "Contact-prone mixer",  # most hard contact allowed, highest ERA
+    3: "Changeup specialist",  # 26% offspeed pitches
 }
 
 
@@ -63,8 +78,11 @@ def load_seasons() -> pd.DataFrame:
 def style_fig(fig, height: int = 420):
     """Apply one clean, consistent look to a Plotly figure."""
     fig.update_layout(
-        height=height, template="plotly_white", margin=dict(l=10, r=10, t=60, b=10),
-        font=dict(size=14), legend=dict(orientation="h", yanchor="top", y=-0.15, x=0, title=None),
+        height=height,
+        template="plotly_white",
+        margin=dict(l=10, r=10, t=60, b=10),
+        font=dict(size=14),
+        legend=dict(orientation="h", yanchor="top", y=-0.15, x=0, title=None),
         title_font=dict(size=18),
     )
     return fig
